@@ -1437,30 +1437,19 @@ const api = {    // ========================================================
                     // CREATE DAILY TASK
                     // ==========================================
 
-                    dailyTaskRows.push({
+                    if (dailyTarget > 0) {
 
-                        plan_id:
-                            plan.id,
+    dailyTaskRows.push({
+        plan_id: plan.id,
+        topic_id: topic.id,
+        task_date: taskDateString,
+        target_value: dailyTarget,
+        target_type: topic.target_type,
+        completed_value: 0,
+        status: "PENDING"
+    });
 
-                        topic_id:
-                            topic.id,
-
-                        task_date:
-                            taskDateString,
-
-                        target_value:
-                            dailyTarget,
-
-                        target_type:
-                            topic.target_type,
-
-                        completed_value:
-                            0,
-
-                        status:
-                            "PENDING"
-
-                    });
+}
 
 
                     // ==========================================
